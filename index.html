@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26.8.1 스테이밤밤 콘텐츠마케팅 월간보고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6EE;
+    --paper-deep:#F3EDE0;
+    --ink:#2A2924;
+    --ink-soft:#615D52;
+    --ink-faint:#8B8676;
+    --moss:#4E5A3E;
+    --moss-deep:#3A4530;
+    --moss-tint:#E7EADB;
+    --clay:#A2593A;
+    --clay-tint:#F2E2D4;
+    --gold:#B08A44;
+    --line:#DED5C0;
+    --white:#FFFFFF;
+    --red-flag:#9C4A3C;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Noto Serif KR', serif;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 64px;
+    background:
+      radial-gradient(1200px 400px at 15% -10%, rgba(78,90,62,0.08), transparent 60%),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .page-purpose{
+    font-family:'Noto Serif KR', serif;
+    font-weight:900;
+    font-size:clamp(20px, 3vw, 30px);
+    color:var(--moss-deep);
+    letter-spacing:-0.01em;
+    margin-bottom:30px;
+    padding-bottom:20px;
+    border-bottom:2px solid var(--moss-deep);
+    display:inline-block;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:13px; letter-spacing:0.14em; font-weight:700;
+    color:var(--moss); text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .hero-eyebrow::before{
+    content:""; width:26px; height:1px; background:var(--moss);
+  }
+  .hero h1{
+    font-size:clamp(24px, 4.6vw, 48px);
+    font-weight:900;
+    line-height:1.32;
+    max-width:none;
+  }
+  .hero h1 .line2{ white-space:nowrap; }
+  .hero h1 em{ font-style:normal; color:var(--clay); }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px 28px;
+    margin-top:34px; padding-top:28px; border-top:1px dashed var(--line);
+    font-size:14.5px; color:var(--ink-soft);
+  }
+  .hero-meta b{ color:var(--ink); font-weight:700; }
+
+  /* growth signature svg */
+  .growth{
+    margin-top:52px;
+    display:flex; align-items:flex-end; gap:40px; flex-wrap:wrap;
+  }
+  .growth-chart{ flex:1 1 340px; min-width:280px; }
+  .growth-stats{ display:flex; flex-direction:column; gap:18px; flex:0 0 220px; }
+  .stat-pill{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:14px 18px;
+  }
+  .stat-pill .num{
+    font-family:'Noto Serif KR', serif;
+    font-weight:900; font-size:26px; color:var(--moss-deep);
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .stat-pill .num small{ font-size:14px; color:var(--ink-faint); font-family:'Noto Sans KR',sans-serif; font-weight:500;}
+  .stat-pill .label{ font-size:13px; color:var(--ink-soft); margin-top:4px;}
+  .stat-pill .num .arrow{ color:var(--clay); font-size:16px; }
+
+  /* ---------- NAV ---------- */
+  .toc-bar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,246,238,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .toc-inner{
+    max-width:960px; margin:0 auto; padding:12px 20px;
+    display:grid; grid-template-columns:repeat(5, 1fr); gap:6px 8px;
+  }
+  @media(max-width:640px){ .toc-inner{ grid-template-columns:repeat(3, 1fr); } }
+  .toc-inner button{
+    -webkit-appearance:none; appearance:none; font-family:inherit; cursor:pointer;
+    white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis;
+    text-align:center;
+    font-size:13px; font-weight:700; color:var(--ink-soft);
+    text-decoration:none;
+    padding:9px 8px;
+    border-radius:20px;
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .toc-inner button:hover{ color:var(--moss-deep); border-color:var(--moss-deep); }
+  .toc-inner button.active{
+    background:var(--moss-deep); color:var(--white); border-color:var(--moss-deep);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:64px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:34px; }
+  .sec-num{
+    font-family:'Noto Serif KR', serif; font-weight:900; font-size:15px;
+    color:var(--white); background:var(--moss);
+    width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .sec-head h2{ font-size:26px; font-weight:700; }
+
+  p{ margin:0 0 16px; color:var(--ink); }
+  p:last-child{ margin-bottom:0; }
+  strong{ font-weight:700; color:var(--ink); background:linear-gradient(to bottom, transparent 62%, var(--clay-tint) 62%);}
+
+  /* summary cards */
+  .summary-grid{ display:flex; flex-direction:column; gap:2px; }
+  .summary-card{
+    background:var(--white); border:1px solid var(--line);
+    padding:26px 28px; border-radius:6px; margin-bottom:14px;
+  }
+  .summary-card h3{
+    font-size:16px; font-weight:700; margin-bottom:10px;
+    display:flex; align-items:center; gap:10px;
+    color:var(--moss-deep);
+  }
+  .summary-card h3 .tag{
+    background:var(--moss-tint); color:var(--moss-deep);
+    font-size:12px; font-weight:700; padding:3px 9px; border-radius:20px;
+  }
+  .summary-card p{ font-size:15px; color:var(--ink-soft); }
+
+  /* tables */
+  .tbl-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:6px; }
+  table{ width:100%; border-collapse:collapse; background:var(--white); font-size:14.5px; min-width:560px;}
+  thead th{
+    background:var(--moss); color:var(--white);
+    text-align:left; padding:12px 16px; font-weight:700;
+    font-family:'Noto Serif KR', serif;
+    font-size:14px;
+  }
+  tbody td{ padding:13px 16px; border-top:1px solid var(--line); vertical-align:top; color:var(--ink-soft); }
+  tbody tr:nth-child(odd){ background:var(--paper-deep); }
+  tbody td:first-child{ color:var(--ink); font-weight:700; }
+  tbody ul{ margin:0; padding-left:18px; }
+
+  /* numbered change blocks */
+  .change-list{ display:flex; flex-direction:column; gap:20px; }
+  .change-item{
+    display:grid; grid-template-columns:44px 1fr; gap:18px;
+    background:var(--white); border:1px solid var(--line); border-radius:6px; padding:22px 24px;
+  }
+  .change-item .circ{
+    width:34px; height:34px; border-radius:50%; border:2px solid var(--clay); color:var(--clay);
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-family:'Noto Serif KR',serif;
+  }
+  .change-item h4{ font-size:17px; font-weight:700; margin-bottom:8px;}
+  .change-item .stats-line{
+    display:flex; gap:22px; flex-wrap:wrap; margin:10px 0 12px; font-size:14px;
+  }
+  .change-item .stats-line span{ color:var(--ink-soft); }
+  .change-item .stats-line b{ color:var(--moss-deep); }
+  .kw-tags{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .kw-tags span{
+    background:var(--moss-tint); color:var(--moss-deep); font-size:13px;
+    padding:5px 11px; border-radius:20px;
+  }
+  .flag-list{ list-style:none; margin:12px 0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .flag-list li{
+    font-size:14.5px; color:var(--ink-soft); padding-left:22px; position:relative;
+  }
+  .flag-list li::before{
+    content:"⚑"; position:absolute; left:0; color:var(--red-flag); font-size:13px; top:2px;
+  }
+
+  /* blog preview card */
+  .blog-before-after{
+    display:grid; grid-template-columns:1fr; gap:16px; margin:18px 0;
+  }
+  @media(min-width:640px){ .blog-before-after{ grid-template-columns:1fr 1fr; } }
+  .blog-card{
+    border:1px solid var(--line); border-radius:6px; padding:18px; background:var(--paper-deep);
+  }
+  .blog-card .kicker{ font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+  .blog-card.before .kicker{ color:var(--red-flag); }
+  .blog-card.after .kicker{ color:var(--moss-deep); }
+  .blog-card ul{ margin:0; padding-left:18px; font-size:14px; color:var(--ink-soft); }
+  .blog-card ul li{ margin-bottom:6px; }
+  .quote-block{
+    border-left:3px solid var(--clay); background:var(--clay-tint);
+    padding:18px 22px; border-radius:0 6px 6px 0; margin-top:18px;
+    font-size:15px; color:var(--ink); font-style:italic;
+  }
+
+  /* signal cards */
+  .signal{
+    background:var(--white); border:1px solid var(--line); border-radius:6px;
+    padding:26px 28px; margin-bottom:16px;
+  }
+  .signal-head{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .signal-head .n{
+    font-family:'Noto Serif KR',serif; font-weight:900; font-size:15px;
+    background:var(--gold); color:var(--white); width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .signal-head h4{ font-size:16.5px; font-weight:700; }
+  .signal .arrow-line{
+    margin-top:14px; padding:14px 16px; background:var(--moss-tint); border-radius:6px;
+    font-size:14.5px; color:var(--moss-deep); font-weight:500;
+  }
+  .signal ul{ margin:12px 0; padding-left:20px; font-size:14.5px; color:var(--ink-soft); columns:2; column-gap:24px;}
+  @media(max-width:560px){ .signal ul{ columns:1; } }
+  .signal ul li{ break-inside:avoid; margin-bottom:6px; }
+
+  /* future changes */
+  .future-item{ margin-bottom:30px; }
+  .future-item h4{
+    font-size:17px; font-weight:700; margin-bottom:10px;
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .future-item h4 .idx{ color:var(--clay); font-family:'Noto Serif KR',serif; }
+  .future-item ul{ margin:10px 0; padding-left:20px; color:var(--ink-soft); font-size:15px; }
+  .future-item .result{
+    font-size:14px; color:var(--moss-deep); background:var(--moss-tint);
+    display:inline-block; padding:6px 12px; border-radius:20px; margin-top:6px;
+  }
+  .badge-published{
+    font-size:11.5px; background:var(--clay); color:#fff; padding:2px 8px; border-radius:10px; margin-left:8px; font-weight:700;
+  }
+
+  /* decision list */
+  .decision-list{ counter-reset:dec; display:flex; flex-direction:column; gap:16px;}
+  .decision-item{
+    border:1px solid var(--line); background:var(--white); border-radius:6px;
+    padding:20px 24px 20px 62px; position:relative;
+  }
+  .decision-item::before{
+    counter-increment:dec; content:counter(dec);
+    position:absolute; left:20px; top:20px;
+    width:28px; height:28px; border-radius:50%;
+    background:var(--moss); color:#fff; font-weight:900; font-family:'Noto Serif KR',serif;
+    display:flex; align-items:center; justify-content:center; font-size:14px;
+  }
+  .decision-item h4{ font-size:16px; font-weight:700; margin-bottom:6px;}
+  .decision-item p{ font-size:14.5px; color:var(--ink-soft); }
+
+  .note-card{
+    background:var(--paper-deep); border:1px solid var(--line); border-radius:6px;
+    padding:24px 26px; font-size:14.5px; color:var(--ink-soft);
+  }
+  .note-card .h{ display:flex; align-items:center; gap:10px; font-weight:700; color:var(--ink); margin-bottom:10px; font-size:15px;}
+
+  /* closing */
+  .closing{
+    background:var(--moss-deep); color:var(--paper);
+    padding:72px 0; text-align:left;
+  }
+  .closing h2{ color:var(--paper); font-size:24px; margin-bottom:16px;}
+  .closing p{ color:rgba(250,246,238,0.82); font-size:15.5px; max-width:60ch;}
+  .closing .sign{ margin-top:34px; font-family:'Noto Serif KR',serif; font-weight:700; font-size:17px; color:var(--paper);}
+
+  .reveal{ opacity:1; }
+
+  ::selection{ background:var(--clay-tint); color:var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="page-purpose">콘텐츠 마케팅 월간 보고서</div>
+    <div class="hero-eyebrow">공유 · 2026년 8월 1일</div>
+    <h1>스테이밤밤,<br><span class="line2">첫 6주의 기록과 <em>8월의 방향</em></span></h1>
+    <div class="hero-meta">
+      <span><b>보고 기간</b> 2026년 6월 23일 – 7월 31일</span>
+      <span><b>진행 단계</b> 콘텐츠 마케팅 1 – 6주 완료</span>
+      <span><b>작성일</b> 26.8.1</span>
+      <span><b>작성자</b> 샌드워드</span>
+    </div>
+
+    <div class="growth">
+      <div class="growth-chart">
+        <svg viewBox="0 0 460 160" width="100%" height="auto" role="img" aria-label="블로그 조회수 6월 414회에서 7월 771회로 증가하는 그래프">
+          <line x1="20" y1="140" x2="440" y2="140" stroke="#DED5C0" stroke-width="1"/>
+          <path d="M 30 118 C 140 122, 220 100, 280 70 C 330 46, 380 34, 430 26"
+                fill="none" stroke="#4E5A3E" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="30" cy="118" r="5" fill="#8B8676"/>
+          <circle cx="430" cy="26" r="6" fill="#A2593A"/>
+          <text x="18" y="102" font-family="Noto Sans KR" font-size="12" fill="#8B8676">414회</text>
+          <text x="392" y="16" font-family="Noto Serif KR" font-weight="700" font-size="13" fill="#A2593A">771회</text>
+          <text x="20" y="155" font-family="Noto Sans KR" font-size="11" fill="#8B8676">6월</text>
+          <text x="418" y="155" font-family="Noto Sans KR" font-size="11" fill="#8B8676">7월</text>
+        </svg>
+      </div>
+      <div class="growth-stats">
+        <div class="stat-pill">
+          <div class="num">414 <span class="arrow">→</span> 771<small>회</small></div>
+          <div class="label">블로그 조회수 (약 86% 증가)</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num">25% <span class="arrow">→</span> 37%</div>
+          <div class="label">검색 유입 비중</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num">14<small>건</small></div>
+          <div class="label">첫 6주 콘텐츠 발행 (2건 삭제 · 1건 전면 수정)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <button type="button" data-target="summary">요약</button>
+    <button type="button" data-target="sec1">1. 운영 결과</button>
+    <button type="button" data-target="sec2">2. 변화 3가지</button>
+    <button type="button" data-target="sec3">3. 실행 내역</button>
+    <button type="button" data-target="sec4">4. 고객 신호</button>
+    <button type="button" data-target="sec5">5. 채널 역할</button>
+    <button type="button" data-target="sec6">6. 8월 변화</button>
+    <button type="button" data-target="sec7">7. 8월 계획</button>
+    <button type="button" data-target="sec8">8. 결정 사항</button>
+    <button type="button" data-target="sec9">9. 8월 목표</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 요약 -->
+  <section id="summary" class="reveal">
+    <div class="sec-head"><div class="sec-num">·</div><h2>월간 보고 요약</h2></div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h3><span class="tag">01</span> 6/23 – 7/31 주요 성과</h3>
+        <p>첫 6주간 콘텐츠 <strong>14건을 발행</strong>한 결과, 블로그 조회수는 6월 414회에서 7월 771회로 약 <strong>86% 증가</strong>했으며, 검색 유입 비중도 25%에서 37%로 높아졌습니다. 네이버 블로그 유입 키워드의 대부분은 '스테이밤밤'이 포함된 브랜드 검색이었습니다. 웨딩, 스냅, 입실 시간 등의 키워드도 함께 나타나, 현재 블로그가 밤밤을 이미 알고 있는 고객의 <strong>예약 전 정보 확인 채널</strong>로 활용되고 있음을 확인했습니다.</p>
+      </div>
+      <div class="summary-card">
+        <h3><span class="tag">02</span> 고객 반응을 반영한 콘텐츠 기준 정비</h3>
+        <p>다만 콘텐츠가 숙소의 운영 부담으로 이어질 수 있는 지점이 발견되었습니다. 촬영 소품이나 일부 고객에게 상황에 따라 제공한 서비스가 상시 제공 항목처럼 받아들여지거나, 별도의 얼리 체크인 신청 없이 일찍 도착해 입실을 요청하는 사례가 반복됐습니다. 이에 7월 31일 기준, 오해 가능성이 큰 콘텐츠 2건을 삭제하고 '퍼주는 숙소' 이미지로 읽힐 수 있는 콘텐츠 1건을 전면 수정했습니다. 앞으로는 <strong>모든 고객에게 동일하게 안내하고 제공할 수 있는 내용</strong>만 콘텐츠에 담는 것을 기준으로 삼겠습니다.</p>
+      </div>
+      <div class="summary-card">
+        <h3><span class="tag">03</span> 8월 실행 계획</h3>
+        <p><strong>고객의 기대와 실제 제공 범위의 차이를 줄이고, 대표님의 반복적인 안내 부담을 덜어주는 구조</strong>를 만드는 데 집중합니다. 네이버 블로그를 공식 안내 채널로 정비하고, FAQ/네이버 톡톡/리틀리를 연결해 고객이 필요한 정보를 직접 확인할 수 있도록 하겠습니다. 또한 예약 전에는 방문 목적과 선택 이유를, 방문 후에는 만족한 경험과 후기를 수집해 실제 고객 데이터를 꾸준히 축적하겠습니다. 구글과 스레드에서는 한나겸 대표님과 공간기획 파트너의 관점, 2호점이 만들어지는 과정을 콘텐츠로 확장해 <strong>두 분의 공간기획 전문성을 브랜드 자산</strong>으로 쌓고, 2호점 오픈 전부터 기대를 만들어가는 것이 목표입니다.</p>
+      </div>
+      <div class="summary-card">
+        <h3><span class="tag">04</span> 대표님과 함께 정할 방향 (8/5 진행)</h3>
+        <p><strong>네이버 블로그에 반드시 남길 정보</strong> — 고객이 예약 전에 알면 불안·걱정을 해소할 수 있는 정보를 기준으로 핵심 주제를 선정한 후, 나머지는 구글 노출 콘텐츠 및 스레드에 발행합니다.<br>
+        <strong>대표님과 파트너의 공간기획 브랜딩 범위</strong> — 1호점과 2호점을 넘어 두 분의 공간 경험과 관점을 어느 범위까지 콘텐츠로 확장할지 논의합니다.</p>
+        <p style="margin-top:16px; font-size:13.5px; color:var(--ink-faint);">스테이밤밤의 기존 콘텐츠 진행 계획 링크 : <a href="https://minkimoffice.notion.site/x-38238314597d8039bf8cc2c8b26e6a3f?source=copy_link" target="_blank" rel="noopener" style="color:var(--moss-deep); font-weight:700; text-decoration:underline;">[공유] 온보딩: 스테이밤밤 x 샌드워드</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 운영결과 -->
+  <section id="sec1" class="reveal">
+    <div class="sec-head"><div class="sec-num">1</div><h2>한눈에 보는 1개월차 운영 결과</h2></div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>1차 운영 결과</th><th>스테이밤밤에 생긴 이점</th></tr></thead>
+        <tbody>
+          <tr><td>콘텐츠 제작</td><td>총 14건</td><td>고객이 밤밤을 더 자세히 확인할 수 있는 정보 축적</td></tr>
+          <tr><td>현재 게시 콘텐츠</td><td>12건 (2건 삭제)</td><td>운영 기준과 맞지 않는 콘텐츠 선제 정리</td></tr>
+          <tr><td>기준 콘텐츠</td><td>1건 전면 수정</td><td>앞으로 모든 글에 적용할 "밤밤 기준선" 확립</td></tr>
+          <tr><td>블로그 조회수</td><td>414회 → 771회</td><td>예약 전 확인 고객 증가 흐름 확인</td></tr>
+          <tr><td>검색 유입 비중</td><td>25% → 37%</td><td>검색으로 정보 확인하는 고객 증가</td></tr>
+          <tr><td>주요 고객 관심</td><td>웨딩, 스냅 촬영</td><td>촬영 고객의 높은 정보 수요 확인</td></tr>
+          <tr><td>핵심 운영 과제</td><td>기대와 제공 범위 정리</td><td>반복 문의, 기대 차이를 줄일 근거 확보</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. 변화 3가지 -->
+  <section id="sec2" class="reveal">
+    <div class="sec-head"><div class="sec-num">2</div><h2>스테이밤밤에 생긴 변화 3가지</h2></div>
+    <p style="margin-bottom:28px;">첫 6주 동안 샌드워드는 "콘텐츠 발행"에 그치지 않고, 고객이 어떤 정보를 찾는지, 그리고 어떤 표현에서 운영 부담(기대 차이)이 생기는지를 함께 확인했습니다. 그 결과 아래 3가지 변화가 분명해졌습니다.</p>
+    <div class="change-list">
+      <div class="change-item">
+        <div class="circ">1</div>
+        <div>
+          <h4>블로그를 확인하는 고객이 늘었습니다</h4>
+          <div class="stats-line">
+            <span>블로그 조회수 <b>6월 414회 → 7월 771회</b> (약 86% 증가)</span>
+            <span>검색어 유입 비중 <b>6월 25% → 7월 37%</b></span>
+          </div>
+          <p>현재 블로그는 "스테이밤밤을 처음 발견하는 채널"이라기보다, 스테이밤밤을 이미 알고 있거나 예약을 검토 중인 고객이 정보를 확인하는 채널로 자리 잡기 시작했습니다.</p>
+        </div>
+      </div>
+      <div class="change-item">
+        <div class="circ">2</div>
+        <div>
+          <h4>고객이 밤밤에서 무엇을 찾는지 확인했습니다</h4>
+          <p>유입 키워드에서 아래 항목 비중이 높았습니다.</p>
+          <div class="tbl-scroll" style="margin:14px 0;">
+            <table style="min-width:0;">
+              <thead><tr><th>유입 경로</th><th>비중</th></tr></thead>
+              <tbody>
+                <tr><td>스테이밤밤</td><td><b style="color:var(--moss-deep);">27.06%</b></td></tr>
+                <tr><td>강릉 스테이밤밤</td><td>12.94%</td></tr>
+                <tr><td>스테이밤밤 스냅</td><td>5.10%</td></tr>
+                <tr><td>스테이밤밤 웨딩</td><td>3.92%</td></tr>
+                <tr><td>스테이밤밤 웨딩촬영</td><td>3.14%</td></tr>
+                <tr><td>강릉스냅 스테이밤밤 / 스테이밤밤 웨딩 스냅</td><td>1.57%</td></tr>
+                <tr><td>stay_bambam / 강릉 독채 숙소 / 스테이밤밤 강릉 웨딩촬영 / 스테이밤밤 웨딩스냅</td><td>1.18%</td></tr>
+                <tr><td>4월 스테이밤밤 / 강릉 스테이감사 / 강릉스테이밤밤 / 밤밤펜션 / 셀프웨딩촬영 숙소 / 스테이 밤밤</td><td>0.78%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>특히 '웨딩 스냅, 웨딩 촬영' 관련 검색이 상위권에 있어, 숙박 고객뿐 아니라 촬영을 준비하는 고객도 블로그에서 적극적으로 정보를 확인하고 있다는 점을 알 수 있었습니다.</p>
+        </div>
+      </div>
+      <div class="change-item">
+        <div class="circ">3</div>
+        <div>
+          <h4>고객에게 오해의 소지로 이어질 수 있는 콘텐츠가 발견되었습니다</h4>
+          <p>일부 콘텐츠가 촬영 소품이나 고객별 불특정한 서비스를 항상 제공되는 항목처럼 인식하게 만들 수 있었습니다. 실제로 아래 사례가 반복적으로 확인됐습니다.</p>
+          <ul class="flag-list">
+            <li>별도 신청 없이 얼리 체크인을 요청</li>
+            <li>콘텐츠에서 본 소품·서비스가 당연히 준비되어 있을 것으로 기대</li>
+            <li>특정 고객에게 제공된 경험을 모든 고객의 기본 혜택으로 인식</li>
+          </ul>
+          <p>이에 따라 관련 콘텐츠가 더 많은 기대를 만들기 전에 삭제 및 수정했습니다. 이는 대표님의 요청으로 고객에게 지속적으로 지킬 수 있는 범위 안에서 정확한 기대를 전달하기 위한 조치였습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 실행내역 -->
+  <section id="sec3" class="reveal">
+    <div class="sec-head"><div class="sec-num">3</div><h2>이번 달 실행 내역</h2></div>
+
+    <h3 style="font-size:17px; margin-bottom:12px; display:flex; align-items:center; gap:10px;"><span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; border:2px solid var(--clay); color:var(--clay); font-family:'Noto Serif KR',serif; font-weight:700; font-size:13px; flex:none;">1</span>네이버 블로그 콘텐츠 발행</h3>
+    <p>보고 기간 동안 네이버 블로그에 총 <strong>14건</strong> 발행</p>
+
+    <h3 style="font-size:17px; margin:30px 0 12px; display:flex; align-items:center; gap:10px;"><span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; border:2px solid var(--clay); color:var(--clay); font-family:'Noto Serif KR',serif; font-weight:700; font-size:13px; flex:none;">2</span>조정한 콘텐츠</h3>
+    <div class="blog-before-after">
+      <div class="blog-card before">
+        <div class="kicker">삭제 2건</div>
+        <ul>
+          <li>웨딩 촬영 소품이 항상 동일하게 준비되어 있는 것처럼 보일 수 있는 글 1건</li>
+          <li>특정 가족 고객에게 제공한 경험이 모든 고객에게 적용되는 것처럼 보일 수 있는 글 1건</li>
+        </ul>
+      </div>
+      <div class="blog-card after">
+        <div class="kicker">전면 수정 1건</div>
+        <ul>
+          <li>기존 '할머니처럼 퍼주는 숙소' 이미지를 강조한 글을 아래 내용 중심으로 전면 수정</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top:20px; font-size:14.5px;">
+      <span style="display:inline-block; font-size:11.5px; font-weight:700; color:var(--white); background:var(--moss-deep); padding:2px 9px; border-radius:10px; margin-right:8px; vertical-align:middle;">수정된 콘텐츠</span>
+      <a href="https://blog.naver.com/stay_bambam/224327905542" target="_blank" rel="noopener" style="color:var(--ink-soft); text-decoration:underline;">[강릉 스테이밤밤] 손님들의 편안한 쉼을 위해 4년동안 숙소에 담은 것</a>
+    </p>
+
+    <p style="margin-top:18px;">[ 수정 방향 ]</p>
+    <ul style="color:var(--ink-soft); font-size:15px;">
+      <li>고객의 쉼을 위해 준비해온 것</li>
+      <li>고객 후기를 반영하며 개선해온 과정</li>
+      <li>고객 불편을 줄이기 위해 세운 운영 기준</li>
+      <li>모든 고객에게 동일하게 안내할 수 있는 경험</li>
+    </ul>
+
+    <div class="quote-block">
+      대표님께서 해당 글을 "스테이밤밤의 가치관을 가장 잘 담아낸 글"이라고 말씀해주신 만큼, 앞으로는 이 글을 기준 글로 삼아 기존 콘텐츠와 신규 콘텐츠의 어조를 통일하겠습니다.
+    </div>
+  </section>
+
+  <!-- 4. 고객 신호 -->
+  <section id="sec4" class="reveal">
+    <div class="sec-head"><div class="sec-num">4</div><h2>고객 반응으로 확인한 중요한 신호 3가지</h2></div>
+
+    <div class="signal">
+      <div class="signal-head"><div class="n">1</div><h4>블로그가 '예약 전 확인 채널'로 활용됨</h4></div>
+      <p>유입의 대부분이 '스테이밤밤'이 포함된 검색어에서 발생하고 있습니다. 지금 단계에서 네이버 블로그는 "모르는 고객을 넓게 끌어오는 채널"이라기보다 예약 전후 고객이 정보를 확인하고 확신을 얻는 채널로 작동하고 있습니다.</p>
+      <div class="arrow-line">→ 경쟁 키워드 공략보다, 아래 정보를 정확하고 일관되게 제공하는 것이 예약 고객에게 실질적으로 도움이 됩니다.</div>
+      <ul>
+        <li>기본 제공 항목</li>
+        <li>체크인·체크아웃 및 얼리 체크인·아웃 기준</li>
+        <li>촬영·대관 이용 방법</li>
+        <li>공간별 이용 안내</li>
+        <li>모든 고객에게 동일 적용되는 서비스</li>
+        <li>FAQ 및 실제 고객 후기</li>
+      </ul>
+    </div>
+
+    <div class="signal">
+      <div class="signal-head"><div class="n">2</div><h4>밤밤의 호의가 고객에게는 '약속'으로 받아들여질 수 있었습니다</h4></div>
+      <p>좋은 의도로 제공한 경험도 콘텐츠로 소개되는 순간, 고객에게는 "기본 포함"처럼 읽힐 수 있었습니다.</p>
+      <div class="arrow-line">→ 앞으로 모든 콘텐츠에는 아래 콘텐츠 기준 3가지를 동일 적용할 예정입니다.</div>
+      <ul style="columns:1;">
+        <li>❶ 고객의 경험을 중심으로 공간을 준비해왔다는 점</li>
+        <li>❷ 고객의 후기를 반영하며 밤밤이 발전해온 과정</li>
+        <li>❸ 모든 고객에게 동일하게 안내하고 제공할 수 있는 내용만 약속</li>
+      </ul>
+    </div>
+
+    <div class="signal">
+      <div class="signal-head"><div class="n">3</div><h4>웨딩 고객의 관심과 밤밤이 원하는 고객 방향을 함께 조율해야 합니다</h4></div>
+      <p>웨딩·스냅 유입은 분명한 신호이지만, 샌드워드는 데이터만 보고 웨딩 콘텐츠를 무리하게 확대하지 않습니다. 대표님이 숙박 고객을 더 늘리고 싶은지, 또는 웨딩·촬영 대관도 주요 상품으로 키울지에 따라 콘텐츠 비중과 랜딩 구조가 달라지기 때문입니다.</p>
+      <div class="arrow-line">→ 8월 5일 미팅에서 고객 우선순위를 먼저 확정한 뒤, 숙박·웨딩·상업 촬영 콘텐츠 비중을 조정하겠습니다.</div>
+    </div>
+  </section>
+
+  <!-- 5. 채널 역할 -->
+  <section id="sec5" class="reveal">
+    <div class="sec-head"><div class="sec-num">5</div><h2>채널별 역할 재정리</h2></div>
+    <p style="margin-bottom:20px;">네이버 · 구글 · 스레드 · 리틀리 · 톡톡 — 첫 달 데이터를 바탕으로 각 채널이 서로 다른 역할을 갖도록 조정합니다.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>채널</th><th>앞으로의 역할</th><th>스테이밤밤이 얻게 되는 것</th></tr></thead>
+        <tbody>
+          <tr><td>네이버 블로그</td><td>예약 전후 공식 안내</td><td>반복 문의와 고객 기대 차이 감소</td></tr>
+          <tr><td>구글 콘텐츠</td><td>공간기획 전문성 축적</td><td>공간 전문성 브랜딩 및 밤밤을 모르는 사람에게 발견될 검색 자산 확보</td></tr>
+          <tr><td>스레드</td><td>대표님 생각 확산</td><td>공간 관심 잠재고객과 접점 형성</td></tr>
+          <tr><td>리틀리</td><td>정보 통합 허브</td><td>1호점·2호점·예약·FAQ·콘텐츠를 한곳에서 안내</td></tr>
+          <tr><td>네이버 톡톡</td><td>빠른 정보 확인 버튼</td><td>반복 질문 감소, 필요한 페이지로 즉시 연결</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. 8월 이후 변화 -->
+  <section id="sec6" class="reveal">
+    <div class="sec-head"><div class="sec-num">6</div><h2>8월 이후 스테이밤밤이 얻게 될 변화</h2></div>
+
+    <div class="future-item">
+      <h4><span class="idx">①</span> 방문 전 필요한 정보를 고객이 스스로 확인하게 됩니다</h4>
+      <ul><li>1호점 FAQ 완성</li><li>네이버 톡톡·리틀리로 핵심 정보 버튼 연결</li></ul>
+      <p style="font-size:14px; color:var(--ink-faint);">→ 대표님이 반복 답변해야 하는 문의를 줄이고, 고객에게 일관된 정보를 전달합니다.</p>
+    </div>
+
+    <div class="future-item">
+      <h4><span class="idx">②</span> 고객이 밤밤을 선택한 이유가 데이터로 남습니다</h4>
+      <p>예약 단계에서 아래 항목을 수집하는 구조를 마련합니다.</p>
+      <ul>
+        <li>숙박·웨딩·상업 촬영 등 방문 목적</li>
+        <li>밤밤을 처음 알게 된 경로</li>
+        <li>밤밤을 선택한 가장 큰 이유</li>
+        <li>예약 전에 가장 궁금했던 내용</li>
+      </ul>
+      <p style="font-size:14px; color:var(--ink-faint);">→ 이후 콘텐츠 주제·상품 구성·안내 우선순위를 "데이터"로 정할 수 있습니다.</p>
+    </div>
+
+    <div class="future-item">
+      <h4><span class="idx">③</span> 방문 후 만족 포인트가 후기 자산으로 쌓입니다</h4>
+      <p>고객이 방문 후 만족한 경험과 기억에 남은 공간을 편리하게 남길 수 있는 후기 수집 구조를 마련합니다. 쌓인 후기는 다음과 같이 활용할 수 있습니다.</p>
+      <ul>
+        <li>실제 고객 후기 콘텐츠</li>
+        <li>숙박·웨딩·촬영별 만족 포인트 분석</li>
+        <li>FAQ와 이용 안내 보완</li>
+        <li>다음 고객의 예약 결정을 돕는 신뢰 자료</li>
+        <li>1호점과 2호점의 브랜드 콘텐츠</li>
+      </ul>
+    </div>
+
+    <div class="future-item">
+      <h4><span class="idx">④</span> 2호점이 문을 열기 전부터 기대를 쌓습니다</h4>
+      <p>대표님의 공간 경험과 기획 과정 등과 함께 2호점이 만들어지는 이야기를 콘텐츠로 발행합니다.</p>
+      <ul>
+        <li>코펜하겐에서 발견한 공간적 영감</li>
+        <li>2호점에 차용한 가구·소품·인테리어 아이디어</li>
+        <li>1호점과 다른 방식으로 2호점을 기획한 이유 <span class="badge-published">이미 일부 발행됨</span></li>
+        <li>공간을 사용하는 사람을 먼저 생각한 설계 <span class="badge-published">이미 일부 발행됨</span></li>
+        <li>오랜 고민 끝에 현재의 공간이 만들어진 과정</li>
+      </ul>
+    </div>
+
+    <div class="future-item">
+      <h4><span class="idx">⑤</span> 대표님의 경험이 개인 이력이 아니라 브랜드 자산이 됩니다</h4>
+      <p>대표님과 공간기획 파트너가 국내외 공간을 방문하며 쌓아온 생각은 스테이밤밤을 다른 숙소와 구분하는 중요한 자산입니다. 샌드워드는 이 경험을 인터뷰를 통해 꺼내고, 고객이 읽고 싶은 콘텐츠로 바꾸겠습니다.</p>
+      <ul>
+        <li>기억에 남은 국내외 공간</li>
+        <li>좋은 공간에서 발견한 디테일</li>
+        <li>공간과 사용자를 연결하는 방식</li>
+        <li>공간을 기획할 때 포기하지 않는 기준</li>
+        <li>밤밤과 2호점에 실제로 반영한 아이디어</li>
+      </ul>
+      <p>이를 통해 <strong>한나겸 대표님</strong>을 단순한 숙소 운영자가 아니라, <strong>공간을 관찰하고 기획하는 사람</strong>으로 소개하려 합니다.</p>
+    </div>
+  </section>
+
+  <!-- 7. 8월 실행계획 -->
+  <section id="sec7" class="reveal">
+    <div class="sec-head"><div class="sec-num">7</div><h2>8월 샌드워드 실행 계획</h2></div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>No.</th><th>실행 내용</th><th>샌드워드가 진행할 일</th><th>기대 효과</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>네이버 블로그 기존 콘텐츠 정비</td><td>반드시 필요한 안내 글 선별, 기준 글 톤으로 수정·재발행</td><td>운영 기준과 콘텐츠 통일</td></tr>
+          <tr><td>2</td><td>블로그 노출 테스트</td><td>대표님 개인 네이버 블로그에 테스트 콘텐츠 발행</td><td>더 효과적인 검색 채널 확인</td></tr>
+          <tr><td>3</td><td>예약 전 데이터 수집</td><td>방문 목적·선택 이유 질문 설계 및 수집 구조 세팅</td><td>고객이 선택하는 이유 파악</td></tr>
+          <tr><td>4</td><td>방문 후 후기 수집</td><td>후기 작성이 쉬운 흐름 설계(안내 포함)</td><td>후기 자산 축적</td></tr>
+          <tr><td>5</td><td>FAQ 제작</td><td>기존 인터뷰 정리 + 미완성 답변 추가 수집</td><td>반복 문의 감소</td></tr>
+          <tr><td>6</td><td>리틀리 구성</td><td>1호점·2호점·예약·FAQ·콘텐츠 링크 통합</td><td>정보 접근성 개선</td></tr>
+          <tr><td>7</td><td>네이버 톡톡 설정</td><td>핵심 안내 콘텐츠 버튼 연결</td><td>반복 질문 감소</td></tr>
+          <tr><td>8</td><td>대표님 인터뷰</td><td>공간 경험·기획 기준 질문 설계 및 정리</td><td>개인 브랜딩 원천 확보</td></tr>
+          <tr><td>9</td><td>구글 콘텐츠</td><td>공간·기획 중심 장문 콘텐츠 발행</td><td>신규 검색 접점 확대</td></tr>
+          <tr><td>10</td><td>스레드 콘텐츠</td><td>대표님 생각을 짧은 콘텐츠로 확산</td><td>잠재고객 접점 형성</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-card" style="margin-top:26px;">
+      <div class="h">🙂 참고해주세요!</div>
+      <p>현재 네이버에는 14건을 발행해 고객 반응까지 확인했으며, 이 중 오해를 만들 수 있는 글 2건을 삭제해 12건이 남아 있습니다. 하지만 현재 게시된 글 중에는 밤밤의 기준, 방향과 말투에 맞게 다시 고쳐야 할 글이 있습니다.</p>
+      <p>따라서 8월 5일 미팅에서 <strong>네이버 블로그에 꼭 남겨야 할 글의 주제와 개수</strong>를 먼저 정할 예정입니다. 청소, 마당, 이용 안내처럼 네이버에 필요한 주제를 고른 뒤, 해당 글은 7월 31일 기준 글의 방향과 말투에 맞춰 다시 발행 또는 유지합니다.</p>
+      <p>그다음 <strong>전체 20건에서 네이버에 남기기로 한 글의 수를 뺀 나머지를 구글에 발행합니다.</strong> 예를 들어, 네이버에 필요한 글을 8건으로 정하면 나머지 12건은 구글에 발행하는 방식입니다. 구글 콘텐츠는 20건 중 남은 갯수인 6건으로 고정되지 않으며, 네이버에 어떤 글을 몇 개 남길지에 따라 최종 개수가 정해집니다.</p>
+      <p>네이버에는 예약 전후 고객의 불안, 아쉬움, 걱정을 해소할 콘텐츠를 남기고, 나머지 글은 구글에 맞게 다시 구성해 한나겸 대표님과 공간기획 파트너의 생각, 공간을 보는 기준, 2호점이 만들어지는 과정을 담을 예정입니다.</p>
+      <p style="margin-bottom:0;">구글에 발행하는 글과 함께 해당 내용이 스레드에도 발행되며, 8월 5일 미팅에서 스레드의 운영 방향을 조금 더 자세히 논의할 예정입니다.</p>
+    </div>
+  </section>
+
+  <!-- 8. 결정사항 -->
+  <section id="sec8" class="reveal">
+    <div class="sec-head"><div class="sec-num">8</div><h2>8월 5일 미팅에서 결정할 3가지</h2></div>
+    <p style="margin-bottom:22px;">샌드워드가 세부 기획과 실행을 책임지고 진행하되, 방향에 직접 영향을 주는 아래 3가지는 대표님과 함께 확정하고자 합니다.</p>
+    <div class="decision-list">
+      <div class="decision-item">
+        <h4>1호점에서 앞으로 가장 더 확보하고 싶은 고객</h4>
+        <p>숙박 / 웨딩·스냅 / 상업 촬영 중 현재 유입 데이터와 대표님의 운영 방향을 함께 반영해 콘텐츠 비중을 결정하겠습니다.</p>
+      </div>
+      <div class="decision-item">
+        <h4>네이버 블로그에 반드시 남길 정보</h4>
+        <p>예약 전 신뢰를 더하기 위해 고객의 방문 전 불안·걱정·아쉬움을 해소할 수 있는 주제를 중심으로 블로그를 정비하겠습니다.</p>
+      </div>
+      <div class="decision-item">
+        <h4>한나겸 대표님과 공간 기획 파트너분의 개인 브랜딩 공개 범위</h4>
+        <p>1호점과 2호점 소개를 넘어, 대표님의 공간에 대한 생각과 국내외 공간 경험을 어느 범위까지 공개할지 함께 정하겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 8월 목표 -->
+  <section id="sec9" class="reveal">
+    <div class="sec-head"><div class="sec-num">9</div><h2>8월 목표</h2></div>
+    <p>첫 6주는 콘텐츠를 실제로 운영하면서 고객이 무엇을 찾고, 어떤 표현에서 기대 차이가 생기며, 현재 블로그가 어떤 역할을 하고 있는지 확인한 기간이었습니다.</p>
+    <p>8월은 <strong>고객 기대치를 콘텐츠로 맞추고 반복 문의를 줄이며, 예약 전후 데이터와 후기 자산이 쌓이는 구조</strong>를 완성하는 데 집중하겠습니다.</p>
+    <p style="margin-bottom:0;">이와 함께 스테이밤밤에는 <strong>오래 남는 브랜드 자산을 만드는 방향</strong>으로 콘텐츠 마케팅을 이어가는 것이 목표입니다.</p>
+  </section>
+
+</main>
+
+<footer class="closing">
+  <div class="wrap">
+    <h2>보고서를 보신 후 질문이 있으시다면</h2>
+    <p>8/5 미팅에서 편히 주세요. 감사합니다.</p>
+    <div class="sign">샌드워드 드림</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var links = document.querySelectorAll('.toc-inner button');
+    var panels = document.querySelectorAll('main.wrap > section');
+
+    function showPanel(id){
+      panels.forEach(function(p){ p.style.display = (p.id === id) ? '' : 'none'; });
+      links.forEach(function(l){
+        l.classList.toggle('active', l.dataset.target === id);
+      });
+    }
+
+    links.forEach(function(l){
+      l.addEventListener('click', function(){
+        showPanel(l.dataset.target);
+        document.querySelector('.toc-bar').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    showPanel('summary');
+  })();
+</script>
+
+</body>
+</html>
